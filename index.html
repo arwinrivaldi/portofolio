@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portofolio Muhammad Arwin Rivaldi</title>
+    <meta
+      name="description"
+      content="Portofolio Muhammad Arwin Rivaldi: karya, keahlian, pengalaman, dan kontak."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== WARNA: ubah di sini. Format: light-dark(mode terang, mode gelap) ===== */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #170a13);
+        --ink: light-dark(#3b0f2a, #ffeadf);
+        --soft: light-dark(#6f4a5e, #d3aebb);
+        --line: light-dark(#ecd5d5, #4b2239);
+        --panel: light-dark(
+          #fbeeea,
+          #a25843
+        ); /* kartu proyek dan bagian Tentang */
+        --plum: light-dark(#4a1230, #3f1029); /* hero dan kontak */
+        --mango: #ffc15e; /* tombol */
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 17px/1.6 Figtree,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Gabarito, Figtree, system-ui, sans-serif;
+        font-weight: 800;
+        line-height: 1.05;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h6 {
+        margin-top: 2%;
+      }
+      h2 {
+        font-size: clamp(34px, 4.6vw, 52px);
+      }
+      h3 {
+        font-size: 20px;
+      }
+      p {
+        margin: 0;
+        max-width: 62ch;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--mango);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      .wrap {
+        width: min(1240px, 100% - max(10vw, 32px));
+        margin-inline: auto;
+        position: relative;
+      }
+
+      section {
+        padding-block: clamp(56px, 8vw, 112px);
+      }
+
+      /* Tombol */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 50px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 99px;
+        background: var(--mango);
+        color: #3b0f2a;
+        font:
+          600 17px Figtree,
+          system-ui,
+          sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Hero */
+      .hero {
+        background: var(--plum);
+        color: #fff;
+        padding-bottom: clamp(56px, 8vw, 112px);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* kontak kiri, menu kanan */
+        gap: 4px 24px;
+        padding-block: 18px;
+      }
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav div {
+        display: flex;
+        gap: clamp(10px, 1vw, 18px);
+        font-size: clamp(13px, 1vw, 15px); /* ukuran huruf menu */
+        white-space: nowrap;
+      }
+      nav div a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
+      }
+      /* kontak di sisi kiri navbar */
+      nav .wrap-content {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 clamp(8px, 0.8vw, 12px);
+        font-size: clamp(13px, 1vw, 15px); /* ukuran huruf kontak */
+      }
+      .wrap-content > * + *::before {
+        content: "|";
+        margin-right: clamp(8px, 0.8vw, 12px);
+        opacity: 0.5;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 28px clamp(36px, 6vw, 96px);
+        padding-top: clamp(28px, 6vw, 88px);
+      }
+      .intro h1 {
+        font-size: clamp(40px, 6.4vw, 78px);
+        font-family:
+          "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+        grid-row: span 2;
+      }
+      /* foto di bawah nama dan title */
+      .banner-wrap {
+        --kartu: 128px; /* ukuran ID card */
+        position: relative;
+        margin-top: 28px;
+      }
+      .banner {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+      }
+
+      /* ID card + lanyard yang tergantung di foto */
+      .lanyard {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        right: 3%; /* posisi kiri/kanan */
+        width: var(--kartu);
+        height: auto;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .tali path {
+        fill: none;
+        stroke-linejoin: round;
+      }
+      .tali .tepi {
+        stroke: #a86f1c;
+        stroke-width: 12.5;
+      }
+      .tali .kain {
+        stroke: #ffc15e; /* warna tali */
+        stroke-width: 10.5;
+      }
+      .tali .belakang {
+        stroke: #e5a544;
+      }
+      .tali .jahitan {
+        stroke: #fff;
+        stroke-opacity: 0.45;
+        stroke-width: 7;
+        stroke-dasharray: 1 2.4;
+      }
+      .id-card {
+        pointer-events: auto;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .id-card.ditarik {
+        cursor: grabbing;
+      }
+      /* penjepit tali di tepi atas foto */
+      .banner-wrap::after {
+        content: "";
+        position: absolute;
+        top: -5px;
+        right: calc(3% + var(--kartu) * 0.23);
+        width: calc(var(--kartu) * 0.54);
+        height: 11px;
+        border-radius: 4px;
+        background: #cfd6dd;
+      }
+      .lanyard text {
+        fill: #20232a;
+        font-family: Figtree, sans-serif;
+        text-anchor: middle;
+      }
+      @media (max-width: 760px) {
+        .banner-wrap {
+          --kartu: 108px;
+          margin-bottom: 150px; /* ruang untuk kartu di ponsel */
+        }
+      }
+      .intro p {
+        color: #f6dbe0;
+      }
+      .intro .btn {
+        justify-self: start;
+      }
+
+      /* Karya */
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 14px 40px;
+        margin-bottom: clamp(28px, 4vw, 52px);
+      }
+      .head p {
+        color: var(--soft);
+        max-width: 44ch;
+      }
+      .works {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 28px);
+      }
+      .works article {
+        display: flex;
+        flex-direction: column;
+        min-height: 240px;
+        padding: clamp(24px, 3vw, 40px);
+        border-radius: 20px;
+        background: var(--panel);
+      }
+
+      .works a {
+        margin-top: auto;
+        align-self: flex-end;
+        display: inline-flex;
+      }
+
+      .works img {
+        width: auto; /* agar lebar menyesuaikan proporsi logo */
+        height: 55px; /* sesuaikan tinggi logo */
+        object-fit: contain;
+        margin-top: auto; /* mendorong gambar mentok ke bawah */
+        align-self: flex-end; /* menggeser gambar mentok ke kanan */
+        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
+      }
+
+      /* kotak penanda selama src masih kosong */
+      .works img[src=""] {
+        border: 2px dashed var(--line);
+        border-radius: 12px;
+      }
+      .works p {
+        margin-top: 8px;
+        color: var(--soft);
+      }
+      .works .tech {
+        margin-top: auto;
+        padding-top: 24px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      /* foto di bawah tiap pendidikan */
+      .edu-photo {
+        position: relative;
+        overflow: hidden;
+        margin-top: 24px;
+        border-radius: 12px;
+      }
+      .works .edu-photo img {
+        display: block;
+        width: 100%;
+        height: auto; /* tinggi mengikuti ukuran asli foto */
+        margin: 0;
+        filter: none;
+      }
+      /* penanda selama src masih kosong */
+      .works .edu-photo img[src=""] {
+        display: none;
+      }
+      .edu-photo:has(img[src=""]) {
+        aspect-ratio: 3 / 2;
+        display: grid;
+        place-items: center;
+        border: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+      }
+      .edu-photo:has(img[src=""])::after {
+        content: "Photo";
+      }
+
+      /* Experience */
+      .exp {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 28px);
+      }
+      .exp article {
+        display: flex;
+        flex-direction: column;
+        min-height: 240px;
+        padding: clamp(24px, 3vw, 40px);
+        border-radius: 20px;
+        background: var(--panel);
+      }
+
+      .exp a {
+        margin-top: auto;
+        align-self: flex-end;
+        display: inline-flex;
+      }
+
+      .exp img {
+        width: auto; /* agar lebar menyesuaikan proporsi logo */
+        height: 55px; /* sesuaikan tinggi logo */
+        object-fit: contain;
+        margin-top: auto; /* mendorong gambar mentok ke bawah */
+        align-self: flex-end; /* menggeser gambar mentok ke kanan */
+        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
+      }
+
+      /* logo dan nama perusahaan dalam satu baris */
+      .exp-head {
+        display: flex;
+        align-items: center; /* flex-start = sejajar di atas */
+        gap: 20px;
+      }
+      .exp-head img {
+        flex: none; /* logo tidak ikut menyempit */
+        margin: 0;
+        align-self: auto;
+      }
+
+      /* kotak penanda selama src masih kosong */
+      .exp img[src=""] {
+        border: 2px dashed var(--line);
+        border-radius: 12px;
+      }
+      .exp p {
+        margin-top: 8px;
+        color: var(--soft);
+      }
+      .exp .tech {
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      /* Core skills */
+      .core {
+        display: grid;
+        grid-template-columns: repeat(
+          3,
+          minmax(0, 1fr)
+        ); /* jumlah kotak per baris */
+        gap: clamp(16px, 2vw, 28px);
+      }
+      .core-box {
+        padding: clamp(24px, 2.4vw, 32px);
+        border-radius: 20px;
+        background: var(--panel);
+      }
+      .core-box ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .core-box li {
+        padding: 5px 12px;
+        border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      @media (max-width: 1000px) {
+        .core {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .core {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* baris ikon teknologi */
+      .tech-icons {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 20px 16px;
+        margin: 0 0 clamp(28px, 4vw, 48px);
+        padding: 0;
+        list-style: none;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .tech-icons img {
+        display: block;
+        width: 72px; /* ukuran kotak ikon */
+        height: 72px;
+        margin: 0 auto 10px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        object-fit: contain;
+      }
+      @media (max-width: 1000px) {
+        .tech-icons {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 420px) {
+        .tech-icons {
+          gap: 18px 8px;
+          font-size: 14px;
+        }
+        .tech-icons img {
+          width: 64px;
+          height: 64px;
+        }
+      }
+
+      /* External projects */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(
+          2,
+          minmax(0, 1fr)
+        ); /* jumlah kotak per baris */
+        gap: clamp(16px, 2vw, 28px);
+      }
+      .projects article {
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--panel);
+      }
+      .project-img {
+        position: relative;
+        background: color-mix(in srgb, var(--ink) 12%, transparent);
+      }
+      .project-img img {
+        display: block;
+        width: 100%;
+        height: auto; /* tinggi mengikuti ukuran asli gambar */
+      }
+      /* penanda selama src masih kosong */
+      .project-img img[src=""] {
+        display: none;
+      }
+      .project-img:has(img[src=""]) {
+        aspect-ratio: 2000 / 1414; /* kotak kosong, disamakan dengan IMS.png */
+      }
+      .project-img:has(img[src=""])::after {
+        content: "Process Development";
+        position: absolute;
+        inset: 16px;
+        display: grid;
+        place-items: center;
+        border: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+        border-radius: 12px;
+      }
+      .project-text {
+        padding: clamp(20px, 2.4vw, 32px);
+      }
+      .project-text p {
+        margin-top: 8px;
+        color: var(--soft);
+      }
+      .project-text .tech {
+        margin-top: 16px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .project-text a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 600;
+      }
+      /* View project di kiri, lampu status di kanan */
+      .project-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0 16px;
+        margin-top: 8px;
+      }
+      .led {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .led::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #d6ffe3,
+          #2bea6b 45%,
+          #0fae45
+        );
+        box-shadow:
+          0 0 0 3px #14251a,
+          0 0 12px 4px #2bea6b;
+        animation: led 1.8s ease-in-out infinite alternate; /* kecepatan kedip */
+      }
+      @keyframes led {
+        to {
+          opacity: 0.45;
+        }
+      }
+      @media (max-width: 640px) {
+        .projects {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Certifications */
+      .certs {
+        display: grid;
+        grid-template-columns: repeat(
+          3,
+          minmax(0, 1fr)
+        ); /* jumlah kotak per baris */
+        gap: clamp(16px, 2vw, 28px);
+      }
+      .certs article {
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--panel);
+      }
+      .cert-img {
+        position: relative;
+        background: color-mix(in srgb, var(--ink) 12%, transparent);
+      }
+      .cert-img img {
+        display: block;
+        width: 100%;
+        height: auto; /* tinggi mengikuti ukuran asli gambar */
+      }
+      /* penanda selama src masih kosong */
+      .cert-img img[src=""] {
+        display: none;
+      }
+      .cert-img:has(img[src=""]) {
+        aspect-ratio: 297 / 210; /* A4 mendatar */
+      }
+      .cert-img:has(img[src=""])::after {
+        content: "Certificate image";
+        position: absolute;
+        inset: 16px;
+        display: grid;
+        place-items: center;
+        border: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+        border-radius: 12px;
+      }
+      .cert-text {
+        padding: clamp(20px, 2vw, 28px);
+      }
+      .cert-text p {
+        margin-top: 8px;
+        color: var(--soft);
+      }
+      .cert-text a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      @media (max-width: 1000px) {
+        .certs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .certs {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Tentang */
+      .about {
+        background: var(--panel);
+      }
+      .about .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(36px, 6vw, 96px);
+      }
+      .about p {
+        margin-top: 20px;
+        color: var(--soft);
+      }
+      .skills {
+        margin: 0;
+        display: grid;
+        align-content: start;
+      }
+      .skills div {
+        padding-block: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .skills div:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .skills dt {
+        font:
+          600 23px/1.2 Gabarito,
+          sans-serif;
+      }
+      .skills dd {
+        margin: 6px 0 0;
+      }
+
+      /* Pengalaman */
+      .jobs {
+        list-style: none;
+        margin: clamp(28px, 4vw, 48px) 0 0;
+        padding: 0;
+      }
+      .jobs li {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+        gap: 6px 32px;
+        padding-block: 28px;
+        border-top: 1px solid var(--line);
+      }
+      .jobs time {
+        font:
+          600 23px/1.25 Gabarito,
+          sans-serif;
+      }
+      .jobs span {
+        display: block;
+        color: var(--soft);
+      }
+      .jobs p {
+        color: var(--soft);
+      }
+
+      /* Kontak */
+      .contact {
+        background: var(--plum);
+        color: #fff;
+        padding-bottom: 28px;
+      }
+      .contact p {
+        margin-top: 16px;
+        font-size: 19px;
+      }
+      .mail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 28px;
+        margin: 28px 0 clamp(60px, 9vw, 120px);
+      }
+      .mail a {
+        font:
+          800 clamp(25px, 4.4vw, 52px)/1.1 Gabarito,
+          sans-serif;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 8px;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 28px;
+      }
+      footer div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 26px;
+      }
+      footer a,
+      footer span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      @media (max-width: 760px) {
+        .intro,
+        .works,
+        .exp,
+        .about .wrap,
+        .jobs li {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .intro h1 {
+          grid-row: auto;
+        }
+        .works article {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 1184px) {
+        /* layar sempit: menu di atas, kontak di bawahnya */
+        nav {
+          flex-direction: column-reverse;
+          align-items: flex-start;
+        }
+        nav div {
+          flex-wrap: wrap;
+        }
+        nav .wrap-content {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 760px) {
+        nav .wrap-content {
+          gap: 0 20px;
+        }
+        .wrap-content > * + *::before {
+          content: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .parent {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        gap: 8px;
+      }
+
+      .div1 {
+        grid-row: span 2 / span 2;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <nav class="wrap" aria-label="Navigasi utama">
+        <!-- kiri: kontak -->
+        <div class="wrap-content">
+          <a href="https://wa.me/6281313886108" target="_blank"
+            >+62 813-1388-6108</a
+          >
+          <span>arwinapek13@gmail.com</span>
+          <span>Jakarta, Indonesia</span>
+          <a
+            href="https://www.linkedin.com/in/muhammad-arwin-rivaldi-9b7032143/"
+            target="_blank"
+            >LinkedIn: Muhammad Arwin Rivaldi</a
+          >
+        </div>
+
+        <!-- kanan: menu -->
+        <div>
+          <a href="#externalp">Karya</a><a href="#education">Tentang</a
+          ><a href="#exp">Work Experience</a
+          ><a href="#coreskill">Core & Skills</a>
+          <a href="#certification">Certifications</a>
+        </div>
+      </nav>
+
+      <div class="wrap intro" id="top">
+        <div>
+          <h1>Muhammad Arwin Rivaldi</h1>
+          <h5>
+            IT Enthusiast | Web App Developer | Computer Engineering | Quality
+            Assurance IT | IT Infrastructure & Operations
+          </h5>
+          <div class="banner-wrap">
+            <img
+              class="banner"
+              src="picture/decode.jpg"
+              alt="Meja kerja Muhammad Arwin Rivaldi dengan dua laptop"
+            />
+
+            <!-- ID CARD + LANYARD: tarik kartunya dengan mouse (gerak diatur script di bawah) -->
+            <svg
+              class="lanyard"
+              id="lanyard"
+              viewBox="0 0 160 316"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="plastik" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3a3f4a" />
+                  <stop offset=".45" stop-color="#20232a" />
+                  <stop offset="1" stop-color="#15171c" />
+                </linearGradient>
+                <linearGradient id="logam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#8d959e" />
+                  <stop offset=".4" stop-color="#f4f7fa" />
+                  <stop offset="1" stop-color="#7c848d" />
+                </linearGradient>
+              </defs>
+
+              <!-- dua sisi tali: tepi, kain, jahitan -->
+              <g class="tali">
+                <path class="tepi" d="M68 0L80 116" />
+                <path class="kain belakang" d="M68 0L80 116" />
+                <path class="jahitan" d="M68 0L80 116" />
+              </g>
+              <g class="tali">
+                <path class="tepi" d="M92 0L80 116" />
+                <path class="kain" d="M92 0L80 116" />
+                <path class="jahitan" d="M92 0L80 116" />
+              </g>
+
+              <!-- kartu -->
+              <g class="id-card" id="id-card">
+                <!-- pengait logam -->
+                <rect
+                  x="71"
+                  y="108"
+                  width="18"
+                  height="15"
+                  rx="2.5"
+                  fill="url(#logam)"
+                />
+                <path
+                  d="M72 113h16M72 118h16"
+                  stroke="#6b737c"
+                  stroke-width="1"
+                />
+                <rect
+                  x="77"
+                  y="122"
+                  width="6"
+                  height="8"
+                  rx="2"
+                  fill="url(#logam)"
+                />
+                <path
+                  d="M80 129c-8 0-9 7-8 12s4 9 8 9 7-4 8-9-1-9-5-11"
+                  fill="none"
+                  stroke="url(#logam)"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                />
+
+                <!-- bayangan, lalu badan kartu dengan lubang -->
+                <rect
+                  x="25"
+                  y="147"
+                  width="118"
+                  height="168"
+                  rx="12"
+                  fill="#000"
+                  opacity=".28"
+                />
+                <path
+                  fill="url(#plastik)"
+                  fill-rule="evenodd"
+                  d="M33 142h94a12 12 0 0 1 12 12v144a12 12 0 0 1-12 12H33a12 12 0 0 1-12-12V154a12 12 0 0 1 12-12zM67 147a4 4 0 0 0 0 8h26a4 4 0 0 0 0-8z"
+                />
+                <path
+                  d="M21 262h118v36a12 12 0 0 1-12 12H33a12 12 0 0 1-12-12z"
+                  fill="#fff"
+                />
+                <!-- bagian depan pengait melewati lubang -->
+                <path
+                  d="M74 145c1 3 3 5 6 5s5-2 6-5"
+                  fill="none"
+                  stroke="url(#logam)"
+                  stroke-width="3.6"
+                />
+
+                <!-- logo React -->
+                <g
+                  transform="translate(80 210)"
+                  fill="none"
+                  stroke="#61dafb"
+                  stroke-width="3.6"
+                >
+                  <ellipse rx="39" ry="15" />
+                  <ellipse rx="39" ry="15" transform="rotate(60)" />
+                  <ellipse rx="39" ry="15" transform="rotate(120)" />
+                  <circle r="7" fill="#61dafb" stroke="none" />
+                </g>
+
+                <!-- teks kartu -->
+                <text x="80" y="282" font-size="14" font-weight="700">
+                  M Arwin Rivaldi
+                </text>
+                <text x="80" y="299" font-size="11.5">IT Enthusiast</text>
+
+                <!-- kilap plastik dan garis tepi -->
+                <path
+                  d="M21 154a12 12 0 0 1 12-12h50L21 246z"
+                  fill="#fff"
+                  opacity=".07"
+                />
+                <rect
+                  x="21.75"
+                  y="142.75"
+                  width="116.5"
+                  height="166.5"
+                  rx="11.25"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-opacity=".35"
+                  stroke-width="1.5"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- GANTI: peran dan perkenalan singkat -->
+        <div>
+          <p>
+            IT professional with 3+ years of experience across IT Infrastructure
+            & Operations, IT Quality Assurance, and Full Stack Web Development.
+            Experienced in requirement gathering and validation, Friendly User
+            Testing (FUT), UAT support, role-based access validation, database
+            and product taxonomy checks, defect investigation, deployment
+            support, and cross-functional coordination. Builds web-based
+            applications and RESTful APIs using Laravel, PHP, React.js, MySQL,
+            and PostgreSQL. Experienced in AI Integration into web applications
+            and server environments, Large Language Models (LLMs), API-based AI
+            Services, and Model Context Protocol (MCP) to enable intelligent
+            application features, workflow automation, and system
+            interoperability. Hands-on experience in developing inventory
+            workflows, employee management system platforms, production
+            monitoring dashboards, and operational digitalization solutions.
+            Currently pursuing a Bachelor's degree in Computer Science at BINUS
+            University.
+          </p>
+          <br />
+          <a class="btn" href="#externalp">Lihat karya</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- EDUCATION -->
+    <main>
+      <section id="education">
+        <div class="wrap">
+          <div class="head">
+            <h2>EDUCATION</h2>
+          </div>
+          <div class="works">
+            <article>
+              <h3>Politeknik Negeri Sriwijaya</h3>
+              <p>(POLSRI) - Diploma III Computer Engineering</p>
+              <p class="tech">2018 - 2021</p>
+              <a href="https://www.polsri.ac.id/" target="_blank">
+                <img
+                  src="picture/logo-polsri.png"
+                  alt="Politeknik Negeri
+                Sriwijaya"
+              /></a>
+              <!-- foto: isi src, misalnya src="picture/foto.jpg" -->
+              <div class="edu-photo">
+                <img
+                  src="picture/Polsri.png"
+                  alt="Politeknik Negeri Sriwijaya"
+                />
+              </div>
+            </article>
+            <article>
+              <h3>Bina Nusantara University</h3>
+              <p>Bachelor's Degree in Computer Science</p>
+              <p class="tech">2025 - Present</p>
+              <a href="https://binus.ac.id/" target="_blank">
+                <img
+                  src="picture/Logo_Binus_University.png"
+                  alt="Bina Nusantara University"
+                  float-end
+                />
+              </a>
+              <!-- foto: isi src, misalnya src="picture/foto.jpg" -->
+              <div class="edu-photo">
+                <img src="picture/Binus.png" alt="Bina Nusantara University" />
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ================= WORK EXPERIENCE ================= -->
+        <section id="exp">
+          <div class="wrap">
+            <div class="head">
+              <h2>WORK EXPERIENCE</h2>
+            </div>
+            <div class="exp">
+              <article>
+                <div class="exp-head">
+                  <img
+                    src="picture/waskita.png"
+                    alt="PT Waskita Beton Precast, Tbk"
+                  />
+                  <div>
+                    <h3>PT Waskita Beton Precast, Tbk</h3>
+                    <p class="tech">IT Infrastructure & Operations</p>
+                    <p>2022 - 2025</p>
+                  </div>
+                </div>
+                <ul>
+                  <li>
+                    Managed IT infrastructure and day-to-day operational support
+                    for an assigned operational area.
+                  </li>
+                  <li>
+                    Provided hardware, software, network, and server support,
+                    including Routing &amp; Switching configuration,
+                    troubleshooting, server checks, and routine maintenance.
+                  </li>
+                  <li>
+                    Administered IT devices and inventory, supported IT
+                    budgeting and planning, and collaborated with users to
+                    resolve operational issues.
+                  </li>
+                  <li>
+                    Contributed to web-based digitalization and operational
+                    application initiatives supporting warehouse and production
+                    processes.
+                  </li>
+                </ul>
+              </article>
+
+              <article>
+                <div class="exp-head">
+                  <img
+                    src="picture/telkomsel.png"
+                    alt="PT Telekomunikasi Selular"
+                  />
+                  <div>
+                    <h3>PT Telekomunikasi Selular</h3>
+                    <p class="tech">Quality Assurance IT</p>
+                    <p>2025 - Present</p>
+                  </div>
+                </div>
+                <ul>
+                  <li>
+                    Gather and validate user requirements, translating business
+                    needs into test scenarios and validation points.
+                  </li>
+                  <li>
+                    Conduct Friendly User Testing (FUT) and support UAT-oriented
+                    validation for system development and enhancements.
+                  </li>
+                  <li>
+                    Manage Role-Based Access (RBA), validate database
+                    information and product taxonomy, and verify system
+                    functionality against business requirements.
+                  </li>
+                  <li>
+                    Coordinate with operational and IT teams to clarify
+                    requirements, investigate defects, verify fixes, and
+                    document findings.
+                  </li>
+                  <li>
+                    Support deployment activities, issue follow-up, and post-fix
+                    re-validation.
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CORE SKILLS ================= -->
+        <div id="coreskill" class="wrap">
+          <div class="head">
+            <h2>CORE SKILLS &amp; TECHNICAL KNOWLEDGE</h2>
+          </div>
+          <!-- ikon teknologi: salin satu <li> untuk menambah -->
+          <ul class="tech-icons">
+            <li>
+              <img src="picture/icons/javascript.svg" alt="" />
+              JavaScript
+            </li>
+            <li>
+              <img src="picture/icons/php.svg" alt="" />
+              PHP
+            </li>
+            <li>
+              <img src="picture/icons/laravel.svg" alt="" />
+              Laravel
+            </li>
+            <li>
+              <img src="picture/icons/openclaw.svg" alt="" />
+              OpenClaw
+            </li>
+            <li>
+              <img src="picture/icons/react.svg" alt="" />
+              React.js
+            </li>
+            <li>
+              <img src="picture/icons/mysql.svg" alt="" />
+              MySQL
+            </li>
+            <li>
+              <img src="picture/icons/dbeaver.svg" alt="" />
+              DBeaver
+            </li>
+            <li>
+              <img src="picture/icons/nodejs.svg" alt="" />
+              Node.js
+            </li>
+          </ul>
+
+          <!-- tambah keahlian: salin satu baris <li> -->
+          <div class="core">
+            <div class="core-box">
+              <h3>Business & Requirements</h3>
+              <ul>
+                <li>Requirement Gathering & Validation</li>
+                <li>Business Process Analysis</li>
+                <li>Functional Requirements</li>
+                <li>User Stories</li>
+                <li>Acceptance Criteria</li>
+                <li>Process Flow</li>
+                <li>Functional Documentation</li>
+                <li>Requirement Traceability</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>IT Quality Assurance & SDLC</h3>
+              <ul>
+                <li>SDLC</li>
+                <li>Agile/Scrum Concepts</li>
+                <li>Friendly User Testing (FUT)</li>
+                <li>UAT Support</li>
+                <li>Defect Identification & Analysis</li>
+                <li>Fix Re-validation</li>
+                <li>Test Scenario Validation</li>
+                <li>Regression/Re-validation</li>
+                <li>Deployment Support</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>Backend & API Development</h3>
+              <ul>
+                <li>PHP</li>
+                <li>Laravel</li>
+                <li>CodeIgniter</li>
+                <li>RESTful API Design & Development</li>
+                <li>Authentication & Authorization</li>
+                <li>Role-Based Access Control (RBAC)</li>
+                <li>Laravel Sanctum</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>Frontend Development</h3>
+              <ul>
+                <li>React.js</li>
+                <li>JavaScript</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Bootstrap</li>
+                <li>Responsive Web Interface</li>
+                <li>Blade Templates</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>AI Integration & MCP</h3>
+              <ul>
+                <li>Large Language Models (LLMs)</li>
+                <li>API-based AI Services</li>
+                <li>Model Context Protocol (MCP)</li>
+                <li>AI-Assisted Workflow Concepts</li>
+                <li>Prompt Engineering Fundamentals</li>
+                <li>MCP Client–Server Architecture</li>
+                <li>Tool & Context Integration Concepts</li>
+                <li>AI-to-Application Integration Knowledge</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>Database & Data Management</h3>
+              <ul>
+                <li>MySQL</li>
+                <li>PostgreSQL</li>
+                <li>Database Design</li>
+                <li>Relational Data Modeling</li>
+                <li>SQL</li>
+                <li>CRUD</li>
+                <li>Data Validation</li>
+                <li>Database Transactions</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>Infrastructure & Networking</h3>
+              <ul>
+                <li>Cisco</li>
+                <li>Mikrotik</li>
+                <li>Ubiquiti</li>
+                <li>Ruijie</li>
+                <li>Fortinet Security</li>
+                <li>TCP/IP</li>
+                <li>Routing & Switching</li>
+                <li>LAN/WAN</li>
+                <li>Server Administration</li>
+                <li>Hardware & Software Troubleshooting</li>
+                <li>IT Asset/Invetory Administration</li>
+              </ul>
+            </div>
+
+            <div class="core-box">
+              <h3>Tools & Environment</h3>
+              <ul>
+                <li>Git/Github</li>
+                <li>Postman</li>
+                <li>DBeaver 26.3.1 Composer</li>
+                <li>npm</li>
+                <li>XAMPP</li>
+                <li>Linux/Ubuntu VPS</li>
+                <li>Nginx/Apache (operational exposure)</li>
+              </ul>
+            </div>
+          </div>
+          <br />
+          <br />
+          <ul class="tech-icons">
+            <li>
+              <img src="picture/icons/postgresql-original.svg" alt="" />
+              PostgreSQL
+            </li>
+            <li>
+              <img src="picture/icons/html5-original.svg" alt="" />
+              HTML5
+            </li>
+            <li>
+              <img src="picture/icons/codeigniter-plain-wordmark.svg" alt="" />
+              CodeIgniter
+            </li>
+            <li>
+              <img src="picture/icons/claudecode-original.svg" alt="" />
+              Claude Code
+            </li>
+            <li>
+              <img src="picture/icons/github-original-wordmark.svg" alt="" />
+              GitHub
+            </li>
+            <li>
+              <img src="picture/icons/visualstudio-original.svg" alt="" />
+              Visual Studio Code
+            </li>
+            <li>
+              <img src="picture/icons/ubuntu-original.svg" alt="" />
+              Ubuntu
+            </li>
+            <li>
+              <img src="picture/icons/npm-original-wordmark.svg" alt="" />
+              NPM
+            </li>
+          </ul>
+        </div>
+
+        <!-- ================= EXTERNAL PROJECTS ================= -->
+        <div id="externalp" class="wrap">
+          <div class="head">
+            <h2>EXTERNAL PROJECTS</h2>
+          </div>
+          <!-- isi src gambar, misalnya src="picture/projects/inventory.png"; salin satu <article> untuk menambah proyek -->
+          <div class="projects">
+            <article>
+              <div class="project-img">
+                <img src="picture/IMS.png" alt="Inventory Workflow" />
+              </div>
+              <div class="project-text">
+                <h3>Inventory & Warehouse Management System</h3>
+                <p>
+                  Analyzing the requirements for an inventory management
+                  information system and assisting PT Waskita Beton Precast Tbk
+                  (Operational Unit Precast & Post Tension Plant Gasing) in
+                  managing material inventory data through a web-based system.
+                </p>
+                <p class="tech">
+                  Laravel 12, PHP 8.2, MySQL 8, Sumopod AI, GLM-5.3-Flash,
+                  OpenClaw, PHP World, Doc Chunking, Text Embedding - RAG
+                  (Retrieval-Augmented Generation), pdftotext, Postman,
+                  Git&GitHub, DBeaver, Ubuntu 24.04 LTS-VPS Os, Nginx-WebServer
+                </p>
+                <div class="project-foot">
+                  <a
+                    href="https://inventorymanagementsystem.web.id"
+                    target="_blank"
+                    >View project</a
+                  >
+                  <span class="led"></span>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <div class="project-img">
+                <img src="" alt="Employee Management System" />
+              </div>
+              <div class="project-text">
+                <h3>Employee Management System</h3>
+                <p>
+                  A web-based Employee Management System built with Laravel 12,
+                  React.js, and PostgreSQL to manage employee records,
+                  attendance, leave requests, WFA, overtime, and approval
+                  workflows with GPS, selfie, dynamic QR Code, and role-based
+                  access control (RBAC).
+                </p>
+                <p class="tech">
+                  Laravel 12, PHP 8.2, React.js, JavaScript, Vite, PostgreSQL,
+                  Laravel Sanctum, Role-Bassed Access Control(RBAC), RESTful
+                  API, CSS / Bootstrap, Postman, Git & GitHub, Visual Studio
+                  Code, GPS Location, Selfie Upload, Dynamic QR Code.
+                </p>
+                <!-- hapus tanda komentar ini kalau proyeknya sudah online -->
+                <!-- <div class="project-foot">
+                  <a href="https://..." target="_blank">View project</a>
+                  <span class="led"></span>
+                </div> -->
+              </div>
+            </article>
+
+            <article>
+              <div class="project-img">
+                <img
+                  src="picture/dutasumsel.png "
+                  alt="Duta Anak Sumatera Selatan"
+                />
+              </div>
+              <div class="project-text">
+                <h3>Duta Anak Sumatera Selatan</h3>
+                <p>
+                  The South Sumatra Child Ambassador (Duta Anak Sumatera
+                  Selatan) platform is a web-based application developed using
+                  Laravel 11 to support the selection process for South
+                  Sumatra’s Child Ambassadors. The application features user
+                  authentication, online participant voting, payment integration
+                  via a payment gateway (Midtrans), and automated invoice
+                  notifications sent via email. This platform is designed to
+                  increase public participation in supporting the younger
+                  generation as pioneers and advocates for the fulfillment of
+                  children's rights.
+                </p>
+                <p class="tech">
+                  PHP, Laravel 11, HTML5, CSS3, JavaScript, Blade Template,
+                  Tailwind CSS / Bootstrap, MySQL, Laravel Breeze, Vite, NPM,
+                  Midtrans, Laravel Mail, Git
+                </p>
+                <!-- hapus tanda komentar ini kalau proyeknya sudah online
+                <div class="project-foot">
+                  <a href="https://..." target="_blank">View project</a>
+                  <span class="led">On production</span>
+                </div>
+                -->
+              </div>
+            </article>
+
+            <article>
+              <div class="project-img">
+                <img src="picture/dutalampung.png" alt="Duta Anak Lampung" />
+              </div>
+              <div class="project-text">
+                <h3>Duta Anak Lampung</h3>
+                <p>
+                  Duta Anak Lampung is a web-based E-Voting application
+                  developed using Laravel to facilitate the digital election
+                  process for Duta Anak Lampung. The platform provides
+                  participant management, online voting, real-time leaderboard,
+                  user authentication, and an admin dashboard to manage voting
+                  activities, validate transactions, and monitor election
+                  results.
+                </p>
+                <p class="tech">
+                  PHP, Laravel 11, HTML5, CSS3, JavaScript, Blade Template,
+                  Tailwind CSS / Bootstrap, MySQL, Laravel Breeze, Vite, NPM,
+                  Midtrans, Laravel Mail, Git
+                </p>
+                <!-- hapus tanda komentar ini kalau proyeknya sudah online
+                <div class="project-foot">
+                  <a href="https://..." target="_blank">View project</a>
+                  <span class="led">On production</span>
+                </div>
+                -->
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CERTIFICATIONS ================= -->
+      <section id="certification">
+        <div class="wrap">
+          <div class="head">
+            <h2>CERTIFICATIONS</h2>
+          </div>
+          <!-- isi src gambar, misalnya src="picture/sertifikat/nama.png"; salin satu <article> untuk menambah sertifikat -->
+          <div class="certs">
+            <!-- <article>
+              <div class="cert-img">
+                <img src="" alt="Certificate name" />
+              </div>
+              <div class="cert-text">
+                <h3>ISO Awareness 9001:2015, 14001:2015 & 45001:2018</h3>
+                <p>Issued Jul 2022</p>
+                hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+               
+              </div>
+            </article> -->
+
+            <article>
+              <div class="cert-img">
+                <img src="picture/CCNA.jpg" alt="Certificate name" />
+              </div>
+              <div class="cert-text">
+                <h3>
+                  Cisco Certified Network Associate Routing and Switching (CCNA)
+                </h3>
+                <p>Issued Aug 2018</p>
+                <!-- hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+                -->
+              </div>
+            </article>
+
+            <article>
+              <div class="cert-img">
+                <img
+                  src="picture/Networking_Device.jpg"
+                  alt="Certificate name"
+                />
+              </div>
+              <div class="cert-text">
+                <h3>Networking Devices and Initial Configuration</h3>
+                <p>Issued Nov 2023</p>
+                <!-- hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+                -->
+              </div>
+            </article>
+            <article>
+              <div class="cert-img">
+                <img src="picture/Introduce IOt.jpg" alt="Certificate name" />
+              </div>
+              <div class="cert-text">
+                <h3>Introduction to IoT (Internet Of Things)</h3>
+                <p>Issued Jan 2024</p>
+                <!-- hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+                -->
+              </div>
+            </article>
+            <article>
+              <div class="cert-img">
+                <img
+                  src="picture/Network_Security.jpg"
+                  alt="Certificate name"
+                />
+              </div>
+              <div class="cert-text">
+                <h3>Network Support and Security</h3>
+                <p>Issued Jun 2024</p>
+                <!-- hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+                -->
+              </div>
+            </article>
+            <article>
+              <div class="cert-img">
+                <img src="picture/Web_developer.jpg" alt="Certificate name" />
+              </div>
+              <div class="cert-text">
+                <h3>Web Developer</h3>
+                <p>Issued Apr 2025</p>
+                <!-- hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+                -->
+              </div>
+            </article>
+            <article>
+              <div class="cert-img">
+                <img
+                  src="picture/Sertifikasi_Project.jpg"
+                  alt="Certificate name"
+                />
+              </div>
+              <div class="cert-text">
+                <h3>Web Developer - Final Project Completion</h3>
+                <p>Issued Apr 2025</p>
+                <!-- hapus tanda komentar ini kalau ada tautan verifikasinya
+                <a href="https://..." target="_blank">View certificate</a>
+                -->
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TENTANG ================= -->
+      <!-- <section class="about" id="tentang">
+        <div class="wrap">
+          <div>
+            <h2>Dari data mentah sampai jadi alat yang dipakai</h2>
+            <p>
+              Saya senang merapikan hal yang rumit. Biasanya saya mulai dengan
+              bertanya siapa yang akan memakai hasilnya dan keputusan apa yang
+              ingin mereka ambil.
+            </p>
+            <p>
+              Setelah itu barulah saya memilih alatnya: kadang cukup satu kueri
+              dan satu grafik, kadang perlu aplikasi utuh.
+            </p>
+          </div>
+          <dl class="skills">
+            <div>
+              <dt>Data</dt>
+              <dd>SQL, Python, Excel, visualisasi data</dd>
+            </div>
+            <div>
+              <dt>Web</dt>
+              <dd>HTML, CSS, JavaScript, desain responsif</dd>
+            </div>
+            <div>
+              <dt>Basis data</dt>
+              <dd>PostgreSQL, perancangan skema</dd>
+            </div>
+            <div>
+              <dt>Cara kerja</dt>
+              <dd>Git, dokumentasi, presentasi hasil</dd>
+            </div>
+          </dl>
+        </div>
+      </section> -->
+
+      <!-- ================= PENGALAMAN ================= -->
+      <!-- <section id="pengalaman">
+        <div class="wrap">
+          <h2>Pengalaman</h2>
+          <ol class="jobs">
+            <li>
+              <time>Sekarang</time>
+              <div>
+                <h3>Posisi saat ini</h3>
+                <span>Nama perusahaan</span>
+              </div>
+              <p>
+                Tulis tanggung jawab utama dan satu hasil yang paling Anda
+                banggakan.
+              </p>
+            </li>
+            <li>
+              <time>Sebelumnya</time>
+              <div>
+                <h3>Posisi sebelumnya</h3>
+                <span>Nama perusahaan</span>
+              </div>
+              <p>
+                Ceritakan masalah yang Anda selesaikan dan cara Anda
+                menyelesaikannya.
+              </p>
+            </li>
+            <li>
+              <time>Pendidikan</time>
+              <div>
+                <h3>Program studi</h3>
+                <span>Nama kampus</span>
+              </div>
+              <p>Tambahkan topik tugas akhir atau kegiatan yang relevan.</p>
+            </li>
+          </ol>
+        </div>
+      </section> -->
+    </main>
+
+    <!-- ================= KONTAK ================= -->
+    <section class="contact" id="kontak">
+      <div class="wrap">
+        <h2>Mari bekerja sama</h2>
+        <p>Punya proyek atau sekadar ingin bertanya? Kirim email saja.</p>
+        <!-- GANTI: alamat email, di href dan di teks -->
+        <div class="mail">
+          <a id="email" href="mailto:nama@contoh.com">nama@contoh.com</a
+          ><button class="btn" id="copy" type="button">Salin alamat</button>
+        </div>
+        <footer>
+          <span>© <span id="year">2026</span>&nbsp;Muhammad Arwin Rivaldi</span>
+          <!-- GANTI: tautan profil Anda -->
+          <div>
+            <a href="https://github.com/">GitHub</a
+            ><a href="https://www.linkedin.com/">LinkedIn</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <script>
+      {
+        const el = (id) => document.getElementById(id);
+        el("year").textContent = new Date().getFullYear();
+        el("copy").addEventListener("click", async () => {
+          let ok = true;
+          try {
+            await navigator.clipboard.writeText(el("email").textContent);
+          } catch {
+            ok = false;
+            getSelection().selectAllChildren(el("email"));
+          }
+          el("copy").textContent = ok ? "Tersalin" : "Tekan Ctrl+C";
+          setTimeout(() => (el("copy").textContent = "Salin alamat"), 2000);
+        });
+      }
+    </script>
+    <!-- fisika ID card + lanyard -->
+    <script>
+      {
+        const svg = document.getElementById("lanyard");
+        const card = document.getElementById("id-card");
+        const bands = [...svg.querySelectorAll(".tali")].map((g) => [
+          ...g.children,
+        ]);
+
+        const GRAVITY = 4200; // makin besar makin cepat jatuh
+        const DAMPING = 0.9965; // makin dekat ke 1 makin lama berayun
+        const STEP = 1 / 120;
+        const SEGMENTS = 9;
+        const ROPE = 116; // panjang tali
+        const BODY = 110; // jarak pengait ke titik berat kartu
+
+        // w = kebalikan berat: 0 = terkunci, kecil = berat
+        const point = (x, y, w) => ({ x, y, px: x, py: y, w });
+        const clip = point(80, 115, 0.15);
+        const mass = point(80, 115 + BODY, 0.15);
+        const ropes = [68, 92].map((x0) => {
+          const r = [];
+          for (let i = 0; i < SEGMENTS; i++) {
+            const k = i / SEGMENTS;
+            r.push(point(x0 + (80 - x0) * k, 115 * k, i ? 1 : 0));
+          }
+          return [...r, clip];
+        });
+        const points = [...new Set([...ropes.flat(), mass])];
+        const seg = ROPE / SEGMENTS;
+
+        const link = (a, b, len) => {
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 0.001;
+          const k = (d - len) / d / (a.w + b.w);
+          a.x += dx * k * a.w;
+          a.y += dy * k * a.w;
+          b.x -= dx * k * b.w;
+          b.y -= dy * k * b.w;
+        };
+
+        let grab = null; // titik kartu yang dipegang
+        const pull = () => {
+          const dx = mass.x - clip.x;
+          const dy = mass.y - clip.y;
+          const { t, s } = grab;
+          const ex = grab.x - (clip.x + dx * t - (dy / BODY) * s);
+          const ey = grab.y - (clip.y + dy * t + (dx / BODY) * s);
+          const k = 0.5 / ((1 - t) ** 2 + t ** 2);
+          clip.x += ex * k * (1 - t);
+          clip.y += ey * k * (1 - t);
+          mass.x += ex * k * t;
+          mass.y += ey * k * t;
+        };
+
+        const step = () => {
+          for (const p of points) {
+            if (!p.w) continue;
+            const vx = (p.x - p.px) * DAMPING;
+            const vy = (p.y - p.py) * DAMPING;
+            const cap = Math.min(1, 18 / (Math.hypot(vx, vy) || 1));
+            p.px = p.x;
+            p.py = p.y;
+            p.x += vx * cap;
+            p.y += vy * cap + GRAVITY * STEP * STEP;
+          }
+          for (let n = 0; n < 40; n++) {
+            if (grab) pull();
+            link(clip, mass, BODY);
+            for (const r of ropes)
+              for (let i = SEGMENTS; i > 0; i--) link(r[i - 1], r[i], seg);
+          }
+        };
+
+        const draw = () => {
+          ropes.forEach((r, n) => {
+            let d = `M${r[0].x} ${r[0].y}`;
+            for (let i = 1; i < SEGMENTS; i++) {
+              const mx = (r[i].x + r[i + 1].x) / 2;
+              const my = (r[i].y + r[i + 1].y) / 2;
+              d += `Q${r[i].x.toFixed(2)} ${r[i].y.toFixed(2)} ${mx.toFixed(2)} ${my.toFixed(2)}`;
+            }
+            d += `L${clip.x.toFixed(2)} ${clip.y.toFixed(2)}`;
+            for (const path of bands[n]) path.setAttribute("d", d);
+          });
+          const angle =
+            (Math.atan2(clip.x - mass.x, mass.y - clip.y) * 180) / Math.PI;
+          card.setAttribute(
+            "transform",
+            `translate(${clip.x.toFixed(2)} ${clip.y.toFixed(2)}) rotate(${angle.toFixed(2)}) translate(-80 -115)`,
+          );
+        };
+
+        // berhenti menghitung saat kartu sudah diam
+        let running = false;
+        let last = 0;
+        let rest = 0;
+        let still = 0;
+        const frame = (now) => {
+          rest += Math.min(0.05, (now - last) / 1000);
+          last = now;
+          let moved = 0;
+          while (rest >= STEP) {
+            step();
+            rest -= STEP;
+            moved = Math.max(
+              moved,
+              Math.hypot(mass.x - mass.px, mass.y - mass.py),
+            );
+            still = grab || moved > 0.004 ? 0 : still + 1;
+          }
+          draw();
+          running = still < 120;
+          if (running) requestAnimationFrame(frame);
+        };
+        const wake = () => {
+          still = 0;
+          if (running) return;
+          running = true;
+          rest = 0;
+          last = performance.now();
+          requestAnimationFrame(frame);
+        };
+
+        const toSvg = (e) =>
+          new DOMPoint(e.clientX, e.clientY).matrixTransform(
+            svg.getScreenCTM().inverse(),
+          );
+        // tali tidak molor: tarikan dibatasi sepanjang tali
+        const aim = (p) => {
+          const reach = ROPE - 2 + Math.hypot(grab.t * BODY, grab.s);
+          const dx = p.x - 80;
+          const k = Math.min(1, reach / (Math.hypot(dx, p.y) || 1));
+          grab.x = 80 + dx * k;
+          grab.y = p.y * k;
+        };
+
+        card.addEventListener("pointerdown", (e) => {
+          if (e.button) return;
+          e.preventDefault();
+          const p = toSvg(e);
+          const ux = (mass.x - clip.x) / BODY;
+          const uy = (mass.y - clip.y) / BODY;
+          const gx = p.x - clip.x;
+          const gy = p.y - clip.y;
+          grab = {
+            id: e.pointerId,
+            t: (gx * ux + gy * uy) / BODY,
+            s: gy * ux - gx * uy,
+          };
+          aim(p);
+          card.classList.add("ditarik");
+          wake();
+        });
+        addEventListener("pointermove", (e) => {
+          if (grab?.id === e.pointerId) aim(toSvg(e));
+        });
+        const release = (e) => {
+          if (grab?.id !== e.pointerId) return;
+          grab = null;
+          card.classList.remove("ditarik");
+          wake();
+        };
+        addEventListener("pointerup", release);
+        addEventListener("pointercancel", release);
+
+        draw();
+        // dorongan kecil sekali saat halaman dibuka
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+          mass.px -= 1;
+        wake();
+      }
+    </script>
+  </body>
+</html>
